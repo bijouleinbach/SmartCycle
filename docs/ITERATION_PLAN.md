@@ -6,7 +6,7 @@ Sep 29, 2026 · prepared by @Bijou Leinbach
 
 ## Project recap
 
-**SmartCycle** is the closed-loop recycling-readiness system you're building with Tian and Aparajita for SE 498 (*AI-Driven Intelligent Systems*, Prof. Yiwen Dong). In this course's framing, **modeling/AI is the required core** — sensing and actuation are the "bonus" layer — so grading weight favors a rigorous model and evaluation over a polished app.
+**SmartCycle** is the closed-loop recycling-readiness system you're building with Tian and Aparajita for SE 498 (*AI-Driven Intelligent Systems*, Prof. Yiwen Dong). In this course's framing, **sensing + modeling/AI are required** and only actuation is the "bonus" layer (corrected Dec 3; see `docs/context/`), so grading weight favors a rigorous model and evaluation over a polished app.
 
 Revised pipeline (after proposal-presentation feedback): a camera image goes through **material + visible-condition + removable-component recognition**, then a **rule engine** checks the result against local recycling rules. If the item is ready, the system returns a final bin + reason. If not, it returns a preparation instruction (empty / rinse / separate), the user re-submits an image, and the system **verifies readiness** before issuing the final recommendation.
 

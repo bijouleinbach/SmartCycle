@@ -15,7 +15,7 @@ Capture image ──▶ AI model + rules ──▶ Ready? ──yes──▶ Fin
    └────── re-scan to verify ◀── Prep instruction
 ```
 
-See [`docs/ITERATION_PLAN.md`](docs/ITERATION_PLAN.md) for the full project plan.
+Project context for teammates: [`CLAUDE.md`](CLAUDE.md) and [`docs/context/`](docs/context/). The older Sep 29 plan is in [`docs/ITERATION_PLAN.md`](docs/ITERATION_PLAN.md).
 
 ## How it works
 
@@ -84,11 +84,15 @@ Phone and laptop must be on the **same Wi-Fi** while the server runs on a laptop
 
 The AI model and the rule engine are deliberately separate modules, so the report can describe and justify the model on its own (Assignment 3), and changing recycling rules never requires retraining.
 
-## Current status (MVP)
+## Current status
 
-- **Material:** trained on TrashNet (plastic, paper/cardboard, glass, metal). TrashNet has no food/organic photos, so **organic** isn't learned yet.
-- **Condition and removable component:** not trained yet, because no public dataset labels them. Until our own photos exist, the app asks the user for these two instead of guessing. It also asks whenever the model is under 60% confident. The whole loop still works end to end.
-- **Recycling rules:** generic US-curbside placeholders (`RULES_SOURCE` in `src/rules.py`). Replace them with one real local program (task 0.2).
+See [`docs/context/STATUS.md`](docs/context/STATUS.md) for what's built, the
+results, known weaknesses and open to-dos. New teammates (and their Claude Code)
+should start with [`CLAUDE.md`](CLAUDE.md) and [`docs/context/`](docs/context/).
+
+The older material-only prototype (MobileNet + placeholder rules in
+`src/rules.py`) still runs with `SMARTCYCLE_MODEL=mobilenet`; it's the baseline,
+not the main system.
 
 ## Adding our own photos
 
