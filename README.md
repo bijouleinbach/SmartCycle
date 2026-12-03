@@ -1,8 +1,9 @@
 # SmartCycle
 AI-powered recycling contamination detection and disposal guidance system.
 
-Take a photo of an item and SmartCycle tells you which bin it goes in, or what
-to do first (empty it, rinse it, take the lid off). After you prepare the item,
+Pick where you are, take a photo of an item, and SmartCycle tells you which bin
+it goes in **under that location's official rules**, or what to do first (empty
+it, rinse it, pull out the plastic film). After you prepare the item,
 re-scan it and SmartCycle checks that it's actually ready before giving the
 final bin:
 
@@ -16,6 +17,27 @@ Capture image ──▶ AI model + rules ──▶ Ready? ──yes──▶ Fin
 
 See [`docs/ITERATION_PLAN.md`](docs/ITERATION_PLAN.md) for the full project plan.
 
+## How it works
+
+1. **Recognition (AI):** CLIP, a vision-language foundation model (OpenCLIP
+   ViT-L/14, LAION-2B), compares the photo with text descriptions to recognize
+   the **item type** (11 types, e.g. plastic bottle, plastic tub, pizza box,
+   paper cup), its **visible condition** (clean, liquid, food residue, grease,
+   plastic inside a box) and **removable parts** (lid, straw). It's zero-shot:
+   no training on our own photos, so all of them are used for testing.
+2. **Rules (no AI):** `src/programs.py` holds two real programs, **Urbana
+   U-Cycle curbside** and **UIUC campus bins**. Each rule quotes the program's
+   own page. Adding a city means adding a profile, not retraining.
+3. **Ask, don't guess:** if CLIP is unsure (< 80%) about something that would
+   change the answer, the app asks one tap question instead.
+4. **Re-scan:** after the user prepares the item, a new photo is checked
+   before the final bin.
+
+Results (`python -m src.experiment` → `reports/experiment/results.md`): on our
+phone photos, SmartCycle gives the right recommendation 75% (Urbana) / 94%
+(UIUC campus) of the time vs. 25% / 6% for material-only guidance. The smaller
+ViT-B/32 model is kept as a comparison in `reports/experiment_ViT-B-32/`.
+
 ## Quick start
 
 Requires Python 3.11+ (tested on 3.13, macOS).
@@ -26,8 +48,10 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python -m scripts.download_trashnet   # 2,390 public photos (~43 MB) -> data/trashnet/
-python -m src.model                   # train (~5 min on an M-series Mac, longer on CPU)
-python -m app.server                  # start the web app
+python -m scripts.download_psu        # 11,500 public photos (~174 MB) -> data/psu/
+python -m src.model                   # train the MobileNet baseline (~5 min on an M-series Mac)
+python -m src.experiment              # all results + figures -> reports/experiment/ (~2 min first run)
+python -m app.server                  # start the web app (downloads CLIP, ~1.7 GB, on first run)
 ```
 
 Then open **http://localhost:8000**.
@@ -41,10 +65,16 @@ Phone and laptop must be on the **same Wi-Fi** while the server runs on a laptop
 
 | Path | What it does | Owner (plan) |
 | --- | --- | --- |
+| `src/items.py` | Item types and the text prompts CLIP compares photos against | — |
+| `src/clip_model.py` | **AI model**: CLIP zero-shot recognition of item type, condition, lid/straw | — |
+| `src/programs.py` | **Rule layer**: Urbana U-Cycle and UIUC campus rules, each quoting its official source | — |
+| `src/smartcycle.py` | The loop with CLIP + a selected program, asking the user when unsure | — |
+| `src/experiment.py` | Every number and figure for the report: systems vs. baselines, per program | — |
+| `scripts/download_psu.py` | Fetches the PSU recycling dataset into our CSV format | — |
 | `src/labels.py` | Label schema: material / condition / removable component | Bijou |
 | `src/data.py` | Loads every `data/<source>/labeled/labels.csv`, splits train/val/test (keeps before/after pairs together, can hold out one person) | Aparajita |
-| `src/model.py` | **AI model**: MobileNetV2 (ImageNet-pretrained) + one head per label axis. Training CLI + `Predictor` | Bijou |
-| `src/rules.py` | **Rule engine** (no AI): labels → bin, or prep steps. **Rules are placeholders**, see below | Tian |
+| `src/model.py` | **Baseline model**: MobileNetV2 (ImageNet-pretrained) + one head per label axis. Training CLI + `Predictor` | Bijou |
+| `src/rules.py` | Original placeholder rules for the material-only prototype (`SMARTCYCLE_MODEL=mobilenet`) | Tian |
 | `src/pipeline.py` | The detect → prep → re-scan → verify loop (`Session`), plus a terminal version | Tian |
 | `src/eval.py` | Accuracy, confusion matrices, accuracy by person, Baseline 1 vs Baseline 2 vs SmartCycle | Aparajita |
 | `app/` | Web app (FastAPI + one HTML page): QR hand-off from laptop to phone, upload, live results | — |
@@ -99,5 +129,13 @@ PORT=9000 python -m app.server                # different port
 PUBLIC_URL=https://your-host python -m app.server   # when deployed online, so the QR code uses that address
 ```
 
+## Our photos
+
+`data/iphone13`, `data/iphone15pro`, `data/iphone16promax`, `data/iphone18promax`:
+27 photos of 17 items, grouped by phone. Used only for testing. Labels
+(item type, condition, lid/straw) are in each folder's `labels.csv`.
+
 ## Data credits
+- PSU recycling dataset: S. Singh, M. Luo, Y. Li, *Generalized Anomaly Detection*, arXiv:2110.15108. https://web.cecs.pdx.edu/~singh/rcyc-web/
+- CLIP: A. Radford et al., *Learning Transferable Visual Models From Natural Language Supervision*, ICML 2021. OpenCLIP weights: Cherti et al., 2023; LAION-5B: Schuhmann et al., 2022.
 - TrashNet: G. Thung and M. Yang, *Classification of Trash for Recyclability Status*, 2016. https://github.com/garythung/trashnet

@@ -1,0 +1,971 @@
+{
+  "data": {
+    "own_photos": 27,
+    "own_items": 27,
+    "psu_train": 9200,
+    "psu_test": 2300,
+    "trashnet": 2390,
+    "own_by_phone": {
+      "iphone13": 13,
+      "iphone15pro": 6,
+      "iphone18promax": 5,
+      "iphone16promax": 3
+    }
+  },
+  "settings": {
+    "clip": "OpenCLIP ViT-L-14 laion2b_s32b_b82k",
+    "ask_threshold": 0.8
+  },
+  "recognition": {
+    "item_zero_shot": {
+      "own_photos": 1.0,
+      "psu_test": 0.8882608695652174
+    },
+    "item_linear_probe": {
+      "classes": [
+        "glass_bottle_jar",
+        "metal_can",
+        "paperboard_box",
+        "plastic_bottle"
+      ],
+      "psu_train": 0.9916304347826087,
+      "psu_test": 0.9865217391304347,
+      "own_photos_in_scope": 0.8571428571428571,
+      "own_in_scope_n": 14
+    },
+    "material_mobilenet": {
+      "psu_test": 0.621304347826087,
+      "own_photos": 0.4074074074074074,
+      "trashnet_test_from_reports_metrics": 0.946927374301676
+    },
+    "material_zero_shot": {
+      "own_photos": 1.0,
+      "psu_test": 0.8921739130434783,
+      "trashnet_all": 0.8209205020920503
+    },
+    "condition_zero_shot": {
+      "n": 13,
+      "accuracy": 0.46153846153846156,
+      "pairs": {
+        "food_residue->liquid": 2,
+        "clean->liquid": 4,
+        "mixed_materials->mixed_materials": 1,
+        "food_residue->clean": 1,
+        "liquid->liquid": 2,
+        "clean->clean": 1,
+        "grease->grease": 1,
+        "food_residue->food_residue": 1
+      }
+    },
+    "component_zero_shot": {
+      "n": 18,
+      "accuracy": 0.8333333333333334,
+      "pairs": {
+        "straw->straw": 1,
+        "lid->none": 2,
+        "lid->lid": 14,
+        "lid->straw": 1
+      }
+    }
+  },
+  "decisions": {
+    "own_photos": {
+      "urbana": {
+        "material_only": {
+          "n": 16,
+          "decision_accuracy": 0.25,
+          "outcome_accuracy": 0.5625,
+          "contamination_rate": 0.75,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "material_only_oracle": {
+          "n": 16,
+          "decision_accuracy": 0.25,
+          "outcome_accuracy": 0.5625,
+          "contamination_rate": 0.6875,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "item_only": {
+          "n": 16,
+          "decision_accuracy": 0.5625,
+          "outcome_accuracy": 0.875,
+          "contamination_rate": 0.4375,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "smartcycle": {
+          "n": 16,
+          "decision_accuracy": 0.625,
+          "outcome_accuracy": 1.0,
+          "contamination_rate": 0.125,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.25
+        },
+        "smartcycle_ask": {
+          "n": 16,
+          "decision_accuracy": 0.75,
+          "outcome_accuracy": 1.0,
+          "contamination_rate": 0.0625,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.1875,
+          "questions_per_photo": 0.1875
+        },
+        "wrong_program": {
+          "n": 16,
+          "decision_accuracy": 0.5625,
+          "outcome_accuracy": 0.5625,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.3125,
+          "unnecessary_prep_rate": 0.0
+        }
+      },
+      "uiuc": {
+        "material_only": {
+          "n": 18,
+          "decision_accuracy": 0.05555555555555555,
+          "outcome_accuracy": 0.2222222222222222,
+          "contamination_rate": 0.9444444444444444,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "material_only_oracle": {
+          "n": 18,
+          "decision_accuracy": 0.05555555555555555,
+          "outcome_accuracy": 0.2222222222222222,
+          "contamination_rate": 0.8888888888888888,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "item_only": {
+          "n": 18,
+          "decision_accuracy": 0.7222222222222222,
+          "outcome_accuracy": 0.8888888888888888,
+          "contamination_rate": 0.2777777777777778,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "smartcycle": {
+          "n": 18,
+          "decision_accuracy": 0.9444444444444444,
+          "outcome_accuracy": 1.0,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.05555555555555555
+        },
+        "smartcycle_ask": {
+          "n": 18,
+          "decision_accuracy": 0.9444444444444444,
+          "outcome_accuracy": 1.0,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.05555555555555555,
+          "questions_per_photo": 0.05555555555555555
+        },
+        "wrong_program": {
+          "n": 18,
+          "decision_accuracy": 0.5,
+          "outcome_accuracy": 0.5,
+          "contamination_rate": 0.3888888888888889,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        }
+      }
+    },
+    "psu_test": {
+      "urbana": {
+        "material_only": {
+          "n": 2300,
+          "decision_accuracy": 1.0,
+          "outcome_accuracy": 1.0,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "material_only_oracle": {
+          "n": 2300,
+          "decision_accuracy": 1.0,
+          "outcome_accuracy": 1.0,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "item_only": {
+          "n": 2300,
+          "decision_accuracy": 0.951304347826087,
+          "outcome_accuracy": 0.951304347826087,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.042608695652173914,
+          "unnecessary_prep_rate": 0.0
+        },
+        "smartcycle": {
+          "n": 2300,
+          "decision_accuracy": 0.1282608695652174,
+          "outcome_accuracy": 0.7782608695652173,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.21565217391304348,
+          "unnecessary_prep_rate": 0.65
+        },
+        "smartcycle_ask": {
+          "n": 2300,
+          "decision_accuracy": 0.8278260869565217,
+          "outcome_accuracy": 0.9382608695652174,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.06173913043478261,
+          "unnecessary_prep_rate": 0.11043478260869566,
+          "questions_per_photo": 1.0643478260869565
+        },
+        "wrong_program": {
+          "n": 2300,
+          "decision_accuracy": 0.6,
+          "outcome_accuracy": 0.6,
+          "contamination_rate": 0.0,
+          "lost_recyclable_rate": 0.2,
+          "unnecessary_prep_rate": 0.0
+        }
+      },
+      "uiuc": {
+        "material_only": {
+          "n": 2300,
+          "decision_accuracy": 0.6,
+          "outcome_accuracy": 0.6,
+          "contamination_rate": 0.4,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "material_only_oracle": {
+          "n": 2300,
+          "decision_accuracy": 0.6,
+          "outcome_accuracy": 0.6,
+          "contamination_rate": 0.4,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        },
+        "item_only": {
+          "n": 2300,
+          "decision_accuracy": 0.8939130434782608,
+          "outcome_accuracy": 0.8939130434782608,
+          "contamination_rate": 0.021304347826086957,
+          "lost_recyclable_rate": 0.06304347826086956,
+          "unnecessary_prep_rate": 0.0
+        },
+        "smartcycle": {
+          "n": 2300,
+          "decision_accuracy": 0.48,
+          "outcome_accuracy": 0.8939130434782608,
+          "contamination_rate": 0.021304347826086957,
+          "lost_recyclable_rate": 0.06304347826086956,
+          "unnecessary_prep_rate": 0.41391304347826086
+        },
+        "smartcycle_ask": {
+          "n": 2300,
+          "decision_accuracy": 0.8847826086956522,
+          "outcome_accuracy": 0.9708695652173913,
+          "contamination_rate": 0.007391304347826087,
+          "lost_recyclable_rate": 0.016956521739130436,
+          "unnecessary_prep_rate": 0.08608695652173913,
+          "questions_per_photo": 0.7395652173913043
+        },
+        "wrong_program": {
+          "n": 2300,
+          "decision_accuracy": 0.6,
+          "outcome_accuracy": 0.6,
+          "contamination_rate": 0.4,
+          "lost_recyclable_rate": 0.0,
+          "unnecessary_prep_rate": 0.0
+        }
+      }
+    }
+  },
+  "ask_tradeoff": [
+    {
+      "threshold": 0.0,
+      "urbana": {
+        "decision_accuracy": 0.625,
+        "questions_per_photo": 0.0
+      },
+      "uiuc": {
+        "decision_accuracy": 0.9444444444444444,
+        "questions_per_photo": 0.0
+      }
+    },
+    {
+      "threshold": 0.5,
+      "urbana": {
+        "decision_accuracy": 0.625,
+        "questions_per_photo": 0.0
+      },
+      "uiuc": {
+        "decision_accuracy": 0.9444444444444444,
+        "questions_per_photo": 0.0
+      }
+    },
+    {
+      "threshold": 0.6,
+      "urbana": {
+        "decision_accuracy": 0.625,
+        "questions_per_photo": 0.0
+      },
+      "uiuc": {
+        "decision_accuracy": 0.9444444444444444,
+        "questions_per_photo": 0.0
+      }
+    },
+    {
+      "threshold": 0.7,
+      "urbana": {
+        "decision_accuracy": 0.6875,
+        "questions_per_photo": 0.125
+      },
+      "uiuc": {
+        "decision_accuracy": 0.9444444444444444,
+        "questions_per_photo": 0.05555555555555555
+      }
+    },
+    {
+      "threshold": 0.8,
+      "urbana": {
+        "decision_accuracy": 0.75,
+        "questions_per_photo": 0.1875
+      },
+      "uiuc": {
+        "decision_accuracy": 0.9444444444444444,
+        "questions_per_photo": 0.05555555555555555
+      }
+    },
+    {
+      "threshold": 0.9,
+      "urbana": {
+        "decision_accuracy": 0.875,
+        "questions_per_photo": 0.5625
+      },
+      "uiuc": {
+        "decision_accuracy": 0.9444444444444444,
+        "questions_per_photo": 0.3333333333333333
+      }
+    },
+    {
+      "threshold": 0.95,
+      "urbana": {
+        "decision_accuracy": 0.9375,
+        "questions_per_photo": 0.8125
+      },
+      "uiuc": {
+        "decision_accuracy": 1.0,
+        "questions_per_photo": 0.5555555555555556
+      }
+    },
+    {
+      "threshold": 0.99,
+      "urbana": {
+        "decision_accuracy": 1.0,
+        "questions_per_photo": 1.3125
+      },
+      "uiuc": {
+        "decision_accuracy": 1.0,
+        "questions_per_photo": 0.9444444444444444
+      }
+    },
+    {
+      "threshold": 1.01,
+      "urbana": {
+        "decision_accuracy": 1.0,
+        "questions_per_photo": 1.6875
+      },
+      "uiuc": {
+        "decision_accuracy": 1.0,
+        "questions_per_photo": 1.3333333333333333
+      }
+    }
+  ],
+  "program_disagreement": {
+    "n_photos_with_both_known": 16,
+    "share_different_outcome": 0.4375,
+    "item_types_where_clean_outcome_differs": [
+      "plastic_container",
+      "glass_bottle_jar",
+      "paperboard_box"
+    ]
+  },
+  "by_phone": {
+    "iphone13": {
+      "n": 13,
+      "item_accuracy": 1.0,
+      "decision_urbana": 0.625,
+      "decision_uiuc": 1.0
+    },
+    "iphone15pro": {
+      "n": 6,
+      "item_accuracy": 1.0,
+      "decision_urbana": null,
+      "decision_uiuc": null
+    },
+    "iphone16promax": {
+      "n": 3,
+      "item_accuracy": 1.0,
+      "decision_urbana": 0.6666666666666666,
+      "decision_uiuc": 0.6666666666666666
+    },
+    "iphone18promax": {
+      "n": 5,
+      "item_accuracy": 1.0,
+      "decision_urbana": 1.0,
+      "decision_uiuc": 1.0
+    }
+  },
+  "latency_seconds": {
+    "smartcycle_mean": 0.04416732005407348,
+    "smartcycle_max": 0.04612108299625106,
+    "mobilenet_mean": 0.0078007053047464145,
+    "device": "mps"
+  },
+  "rescan_case_study": [
+    {
+      "photo": "IMG_0581.jpg",
+      "stage": "before",
+      "program": "urbana",
+      "pred_item": "plastic_bottle",
+      "pred_condition": "liquid",
+      "condition_probs": {
+        "clean": 0.07800000160932541,
+        "liquid": 0.9136999845504761,
+        "food_residue": 0.008299999870359898
+      },
+      "decision_without_asking": "Empty out any liquid. Then: recycling.",
+      "asks_user": false,
+      "decision": "Empty out any liquid. Then: recycling.",
+      "ready": false
+    },
+    {
+      "photo": "IMG_0581.jpg",
+      "stage": "before",
+      "program": "uiuc",
+      "pred_item": "plastic_bottle",
+      "pred_condition": "liquid",
+      "condition_probs": {
+        "clean": 0.07800000160932541,
+        "liquid": 0.9136999845504761,
+        "food_residue": 0.008299999870359898
+      },
+      "decision_without_asking": "Empty out any liquid. Then: bottles cans bin.",
+      "asks_user": false,
+      "decision": "Empty out any liquid. Then: bottles cans bin.",
+      "ready": false
+    },
+    {
+      "photo": "IMG_0578.jpg",
+      "stage": "after",
+      "program": "urbana",
+      "pred_item": "plastic_bottle",
+      "pred_condition": "liquid",
+      "condition_probs": {
+        "clean": 0.04809999838471413,
+        "liquid": 0.9423999786376953,
+        "food_residue": 0.009399999864399433
+      },
+      "decision_without_asking": "Empty out any liquid. Then: recycling.",
+      "asks_user": false,
+      "decision": "Empty out any liquid. Then: recycling.",
+      "ready": false
+    },
+    {
+      "photo": "IMG_0578.jpg",
+      "stage": "after",
+      "program": "uiuc",
+      "pred_item": "plastic_bottle",
+      "pred_condition": "liquid",
+      "condition_probs": {
+        "clean": 0.04809999838471413,
+        "liquid": 0.9423999786376953,
+        "food_residue": 0.009399999864399433
+      },
+      "decision_without_asking": "Empty out any liquid. Then: bottles cans bin.",
+      "asks_user": false,
+      "decision": "Empty out any liquid. Then: bottles cans bin.",
+      "ready": false
+    }
+  ],
+  "per_photo": {
+    "urbana": [
+      {
+        "filename": "IMG_0538.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.898,
+        "pred_condition": "liquid",
+        "cond_conf": 0.951,
+        "questions": 0,
+        "truth": "Take the straw out and put it in the trash. Scrape out the food and give it a quick rinse. Then: recycling.",
+        "smartcycle_ask": "Take the straw out and put it in the trash. Empty out any liquid. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": false
+      },
+      {
+        "filename": "IMG_0539.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.901,
+        "pred_condition": "liquid",
+        "cond_conf": 0.695,
+        "questions": 1,
+        "truth": "Scrape out the food and give it a quick rinse. Then: recycling.",
+        "smartcycle_ask": "Scrape out the food and give it a quick rinse. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0626.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.871,
+        "pred_condition": "liquid",
+        "cond_conf": 0.84,
+        "questions": 0,
+        "truth": "Put it in: recycling.",
+        "smartcycle_ask": "Empty out any liquid. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": false
+      },
+      {
+        "filename": "IMG_0627.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.956,
+        "pred_condition": "liquid",
+        "cond_conf": 0.845,
+        "questions": 0,
+        "truth": "Put it in: recycling.",
+        "smartcycle_ask": "Empty out any liquid. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": false
+      },
+      {
+        "filename": "IMG_0628.jpg",
+        "source": "iphone13",
+        "item": "glass_bottle_jar",
+        "pred_item": "glass_bottle_jar",
+        "item_conf": 0.628,
+        "pred_condition": "liquid",
+        "cond_conf": 0.715,
+        "questions": 2,
+        "truth": "Put it in: recycling.",
+        "smartcycle_ask": "Put it in: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0630.jpg",
+        "source": "iphone13",
+        "item": "cardboard_box",
+        "pred_item": "cardboard_box",
+        "item_conf": 0.961,
+        "pred_condition": "mixed_materials",
+        "cond_conf": 0.994,
+        "questions": 0,
+        "truth": "Pull out any plastic film, liners or windows. Flatten the box. Then: recycling.",
+        "smartcycle_ask": "Pull out any plastic film, liners or windows. Flatten the box. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0662.jpg",
+        "source": "iphone13",
+        "item": "plastic_film",
+        "pred_item": "plastic_film",
+        "item_conf": 0.975,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0667.jpg",
+        "source": "iphone13",
+        "item": "paper_cup",
+        "pred_item": "paper_cup",
+        "item_conf": 1.0,
+        "pred_condition": "liquid",
+        "cond_conf": 0.865,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0578.jpg",
+        "source": "iphone16promax",
+        "item": "plastic_bottle",
+        "pred_item": "plastic_bottle",
+        "item_conf": 0.988,
+        "pred_condition": "liquid",
+        "cond_conf": 0.942,
+        "questions": 0,
+        "truth": "Put it in: recycling.",
+        "smartcycle_ask": "Empty out any liquid. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": false
+      },
+      {
+        "filename": "IMG_0581.jpg",
+        "source": "iphone16promax",
+        "item": "plastic_bottle",
+        "pred_item": "plastic_bottle",
+        "item_conf": 0.98,
+        "pred_condition": "liquid",
+        "cond_conf": 0.914,
+        "questions": 0,
+        "truth": "Empty out any liquid. Then: recycling.",
+        "smartcycle_ask": "Empty out any liquid. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0582.jpg",
+        "source": "iphone16promax",
+        "item": "plastic_bottle",
+        "pred_item": "plastic_bottle",
+        "item_conf": 0.985,
+        "pred_condition": "liquid",
+        "cond_conf": 0.947,
+        "questions": 0,
+        "truth": "Empty out any liquid. Then: recycling.",
+        "smartcycle_ask": "Empty out any liquid. Then: recycling.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8814.jpg",
+        "source": "iphone18promax",
+        "item": "egg_carton",
+        "pred_item": "egg_carton",
+        "item_conf": 1.0,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: check with provider.",
+        "smartcycle_ask": "Put it in: check with provider.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8815.jpg",
+        "source": "iphone18promax",
+        "item": "pizza_box",
+        "pred_item": "pizza_box",
+        "item_conf": 1.0,
+        "pred_condition": "grease",
+        "cond_conf": 0.825,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8816.jpg",
+        "source": "iphone18promax",
+        "item": "pizza_box",
+        "pred_item": "pizza_box",
+        "item_conf": 1.0,
+        "pred_condition": "food_residue",
+        "cond_conf": 0.883,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8817.jpg",
+        "source": "iphone18promax",
+        "item": "plastic_film",
+        "pred_item": "plastic_film",
+        "item_conf": 0.974,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8820.jpg",
+        "source": "iphone18promax",
+        "item": "food_waste",
+        "pred_item": "food_waste",
+        "item_conf": 0.993,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      }
+    ],
+    "uiuc": [
+      {
+        "filename": "IMG_0538.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.898,
+        "pred_condition": "liquid",
+        "cond_conf": 0.951,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0539.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.901,
+        "pred_condition": "liquid",
+        "cond_conf": 0.695,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0626.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.871,
+        "pred_condition": "liquid",
+        "cond_conf": 0.84,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0627.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.956,
+        "pred_condition": "liquid",
+        "cond_conf": 0.845,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0628.jpg",
+        "source": "iphone13",
+        "item": "glass_bottle_jar",
+        "pred_item": "glass_bottle_jar",
+        "item_conf": 0.628,
+        "pred_condition": "liquid",
+        "cond_conf": 0.715,
+        "questions": 1,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0630.jpg",
+        "source": "iphone13",
+        "item": "cardboard_box",
+        "pred_item": "cardboard_box",
+        "item_conf": 0.961,
+        "pred_condition": "mixed_materials",
+        "cond_conf": 0.994,
+        "questions": 0,
+        "truth": "Pull out any plastic film, liners or windows. Then: cardboard dumpster.",
+        "smartcycle_ask": "Pull out any plastic film, liners or windows. Then: cardboard dumpster.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0641.jpg",
+        "source": "iphone13",
+        "item": "plastic_container",
+        "pred_item": "plastic_container",
+        "item_conf": 0.862,
+        "pred_condition": "food_residue",
+        "cond_conf": 0.498,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0660.jpg",
+        "source": "iphone13",
+        "item": "paperboard_box",
+        "pred_item": "paperboard_box",
+        "item_conf": 0.993,
+        "pred_condition": "grease",
+        "cond_conf": 0.672,
+        "questions": 0,
+        "truth": "Put it in: check with provider.",
+        "smartcycle_ask": "Put it in: check with provider.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0662.jpg",
+        "source": "iphone13",
+        "item": "plastic_film",
+        "pred_item": "plastic_film",
+        "item_conf": 0.975,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0667.jpg",
+        "source": "iphone13",
+        "item": "paper_cup",
+        "pred_item": "paper_cup",
+        "item_conf": 1.0,
+        "pred_condition": "liquid",
+        "cond_conf": 0.865,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0578.jpg",
+        "source": "iphone16promax",
+        "item": "plastic_bottle",
+        "pred_item": "plastic_bottle",
+        "item_conf": 0.988,
+        "pred_condition": "liquid",
+        "cond_conf": 0.942,
+        "questions": 0,
+        "truth": "Put it in: bottles cans bin.",
+        "smartcycle_ask": "Empty out any liquid. Then: bottles cans bin.",
+        "material_only": "Put it in: recycling.",
+        "correct": false
+      },
+      {
+        "filename": "IMG_0581.jpg",
+        "source": "iphone16promax",
+        "item": "plastic_bottle",
+        "pred_item": "plastic_bottle",
+        "item_conf": 0.98,
+        "pred_condition": "liquid",
+        "cond_conf": 0.914,
+        "questions": 0,
+        "truth": "Empty out any liquid. Then: bottles cans bin.",
+        "smartcycle_ask": "Empty out any liquid. Then: bottles cans bin.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_0582.jpg",
+        "source": "iphone16promax",
+        "item": "plastic_bottle",
+        "pred_item": "plastic_bottle",
+        "item_conf": 0.985,
+        "pred_condition": "liquid",
+        "cond_conf": 0.947,
+        "questions": 0,
+        "truth": "Empty out any liquid. Then: bottles cans bin.",
+        "smartcycle_ask": "Empty out any liquid. Then: bottles cans bin.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8814.jpg",
+        "source": "iphone18promax",
+        "item": "egg_carton",
+        "pred_item": "egg_carton",
+        "item_conf": 1.0,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: check with provider.",
+        "smartcycle_ask": "Put it in: check with provider.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8815.jpg",
+        "source": "iphone18promax",
+        "item": "pizza_box",
+        "pred_item": "pizza_box",
+        "item_conf": 1.0,
+        "pred_condition": "grease",
+        "cond_conf": 0.825,
+        "questions": 0,
+        "truth": "Put it in: check with provider.",
+        "smartcycle_ask": "Put it in: check with provider.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8816.jpg",
+        "source": "iphone18promax",
+        "item": "pizza_box",
+        "pred_item": "pizza_box",
+        "item_conf": 1.0,
+        "pred_condition": "food_residue",
+        "cond_conf": 0.883,
+        "questions": 0,
+        "truth": "Put it in: check with provider.",
+        "smartcycle_ask": "Put it in: check with provider.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8817.jpg",
+        "source": "iphone18promax",
+        "item": "plastic_film",
+        "pred_item": "plastic_film",
+        "item_conf": 0.974,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      },
+      {
+        "filename": "IMG_8820.jpg",
+        "source": "iphone18promax",
+        "item": "food_waste",
+        "pred_item": "food_waste",
+        "item_conf": 0.993,
+        "pred_condition": "clean",
+        "cond_conf": 1.0,
+        "questions": 0,
+        "truth": "Put it in: trash.",
+        "smartcycle_ask": "Put it in: trash.",
+        "material_only": "Put it in: recycling.",
+        "correct": true
+      }
+    ]
+  }
+}

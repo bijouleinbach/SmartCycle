@@ -3,7 +3,7 @@
 1. Put your photos in data/<your name>/raw/ (any JPG/PNG/HEIC exported as JPG).
 2. Run:  python -m scripts.add_photos <your name>
 3. Open data/<your name>/labeled/labels.csv in Excel/Sheets/Numbers and fill in
-   material, condition, component, stage (before/after) and pair_id for each row.
+   item_type, material, condition, component, stage (before/after) and pair_id for each row.
    Allowed values are listed in src/labels.py. Leave a cell blank if unsure.
 
 Photos are resized to 1024 px on the long side (plenty for a 224 px model) so
@@ -31,6 +31,7 @@ def main(name: str):
     labeled.mkdir(parents=True, exist_ok=True)
     csv_path = labeled / "labels.csv"
     rows = list(csv.DictReader(open(csv_path))) if csv_path.exists() else []
+    rows = [{c: r.get(c, "") for c in CSV_COLUMNS} for r in rows]
     known = {r["filename"] for r in rows}
 
     added = 0

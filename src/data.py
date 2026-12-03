@@ -18,7 +18,8 @@ from PIL import Image, ImageOps
 from torch.utils.data import Dataset
 from torchvision import transforms
 
-from src.labels import AXES, CSV_COLUMNS, index_of
+from src.items import ITEM_TYPES
+from src.labels import AXES, CSV_COLUMNS, OPTIONAL_COLUMNS, index_of
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 IMAGE_SIZE = 224
@@ -30,6 +31,12 @@ def load_index(data_dir: Path = DATA_DIR) -> pd.DataFrame:
     frames = []
     for csv_path in sorted(data_dir.glob("*/labeled/labels.csv")):
         df = pd.read_csv(csv_path, dtype=str).fillna("")
+        for col in OPTIONAL_COLUMNS:
+            if col not in df.columns:
+                df[col] = ""
+        bad = set(df["item_type"]) - set(ITEM_TYPES) - {""}
+        if bad:
+            raise ValueError(f"{csv_path} has unknown item_type values {sorted(bad)}. Allowed: {ITEM_TYPES}")
         missing = set(CSV_COLUMNS) - set(df.columns)
         if missing:
             raise ValueError(f"{csv_path} is missing columns: {sorted(missing)}")

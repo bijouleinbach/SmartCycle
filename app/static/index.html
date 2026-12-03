@@ -56,6 +56,10 @@
   .bin-recycling { background: var(--recycling); }
   .bin-compost { background: var(--compost); }
   .bin-trash { background: var(--trash); }
+  .bin-bottles_cans_bin, .bin-cardboard_dumpster { background: var(--recycling); }
+  .bin-check_with_provider { background: #8a6d1d; }
+  .program { display: flex; gap: 8px; align-items: center; margin: 8px 0 4px; flex-wrap: wrap; }
+  .program select { font: inherit; padding: 6px 8px; border-radius: 8px; }
   .prep { background: var(--warn-bg); border-radius: 10px; padding: 12px 14px; }
   .prep b { color: var(--warn); }
   .prep ul { margin: 6px 0 0; padding-left: 20px; }
@@ -80,6 +84,10 @@
     <button id="newItem" class="secondary hidden">Scan a new item</button>
   </header>
 
+  <div id="programRow" class="program hidden">
+    <label for="program"><b>Where are you?</b></label>
+    <select id="program"></select>
+  </div>
   <div id="banner" class="banner hidden"></div>
 
   <!-- Laptop: scan with phone (QR) or upload a file -->
@@ -127,8 +135,11 @@ const pathMatch = location.pathname.match(/^\/s\/([\w-]+)/);
 const isPhone = !!pathMatch || matchMedia("(pointer: coarse)").matches && innerWidth < 820;
 const device = isPhone ? "phone" : "desktop";
 const PRETTY = { paper_cardboard: "paper/cardboard", food_residue: "food residue",
+                 bottles_cans_bin: "bottles & cans bin", cardboard_dumpster: "cardboard dumpster",
+                 check_with_provider: "not covered: ask your provider", plastic_container: "plastic tub/jar/cup",
+                 plastic_film: "plastic bag/film", glass_bottle_jar: "glass bottle/jar",
                  mixed_materials: "mixed materials", sleeve_label: "sleeve/label" };
-const pretty = (v) => PRETTY[v] || v;
+const pretty = (v) => PRETTY[v] || String(v).replace(/_/g, " ");
 
 let sid = pathMatch ? pathMatch[1] : null;
 let version = -1, state = null, picked = {};
@@ -191,6 +202,11 @@ function render() {
   $("banner").textContent = banner.join(" ");
   $("banner").classList.toggle("hidden", !banner.length);
   $("footer").textContent = `Recycling rules: ${s.rules_source}`;
+  const progs = Object.entries(s.programs || {});
+  $("programRow").classList.toggle("hidden", !progs.length);
+  if (progs.length) {
+    $("program").innerHTML = progs.map(([k, name]) => `<option value="${k}" ${k === s.program ? "selected" : ""}>${esc(name)}</option>`).join("");
+  }
 
   renderQuestion(s.pending);
   $("steps").innerHTML = s.steps.slice().reverse().map(stepHtml).join("");
@@ -200,7 +216,8 @@ function renderQuestion(p) {
   const box = $("question");
   if (!p) { box.classList.add("hidden"); picked = {}; return; }
   box.classList.remove("hidden");
-  const questions = { material: "What is it made of?", condition: "What condition is it in?",
+  const questions = { material: "What is it made of?", item_type: "What is this item?",
+                      condition: "Is anything inside or on it?",
                       component: "Any removable parts?" };
   box.innerHTML = `
     <div class="step">
@@ -211,7 +228,7 @@ function renderQuestion(p) {
         ${p.ask.map((axis) => {
           const guess = p.prediction[axis];
           return `<div><b>${questions[axis]}</b>${guess && guess.trained ? ` <span class="muted">(model guess: ${pretty(guess.label)}, ${Math.round(guess.confidence * 100)}%)</span>` : ""}
-            <div class="options">${state.classes[axis].map((v) =>
+            <div class="options">${(guess && guess.probs ? Object.keys(guess.probs) : state.classes[axis]).map((v) =>
               `<button data-axis="${axis}" data-value="${v}" class="${picked[axis] === v ? "picked" : ""} ${guess && guess.trained && guess.label === v ? "guess" : ""}">${pretty(v)}</button>`).join("")}
             </div></div>`;
         }).join("")}
@@ -240,7 +257,8 @@ function stepHtml(r) {
   }).join("");
   const verify = r.verification.length ? `<ul class="verify">${r.verification.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : "";
   const body = r.status === "final"
-    ? `<div class="verdict bin-${d.bin}"><b>${d.bin}</b><div>${esc(d.reason)}</div></div>`
+    ? `<div class="verdict bin-${d.bin}"><b>${pretty(d.bin)}</b><div>${esc(d.reason)}</div></div>
+       ${(d.notes || []).slice(0, 1).map((n) => `<div class="muted" style="margin-top:6px">${esc(n)}</div>`).join("")}`
     : `<div class="prep"><b>Not ready yet.</b> ${esc(d.reason)}
          <ul>${d.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
          ${d.notes.map((n) => `<div class="muted">${esc(n)}</div>`).join("")}
@@ -273,6 +291,11 @@ const drop = $("drop");
 drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
 drop.ondragleave = () => drop.classList.remove("over");
 drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); upload(e.dataTransfer.files[0]); };
+$("program").onchange = async (e) => {
+  state = await api(`/api/sessions/${sid}/program`, { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ program: e.target.value }) });
+  version = state.version; picked = {}; render();
+};
 $("newItem").onclick = async () => {
   state = await api(`/api/sessions/${sid}/reset`, { method: "POST" }); version = state.version; picked = {}; render();
 };

@@ -18,9 +18,12 @@ AXES = {
 }
 
 # Columns every labeled.csv must have. `filename` is relative to the CSV's folder.
+# `item_type` is one of src.items.ITEM_TYPES (what the object is; rules depend on it).
 # `stage` is "before" (as found) or "after" (after preparing it), and `pair_id`
 # links a before photo to its after photo for evaluating the re-scan step.
-CSV_COLUMNS = ["filename", "material", "condition", "component", "stage", "pair_id"]
+CSV_COLUMNS = ["filename", "item_type", "material", "condition", "component", "stage", "pair_id"]
+# Columns older CSVs may lack; they're filled with blanks when loading.
+OPTIONAL_COLUMNS = ["item_type"]
 
 STAGES = ["before", "after"]
 

@@ -220,6 +220,15 @@ __marimo__/
 # SmartCycle
 data/trashnet/
 checkpoints/
-reports/
+reports/*
+!reports/experiment/
+!reports/experiment_ViT-B-32/
 .DS_Store
 data/*/raw/
+
+# Course materials (copyrighted, not for redistribution) and local Claude notes
+course/
+CLAUDE.local.md
+data/psu/
+data/psu_download/
+cache/

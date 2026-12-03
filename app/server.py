@@ -23,29 +23,40 @@ from fastapi.responses import FileResponse, Response
 from PIL import UnidentifiedImageError
 from pydantic import BaseModel
 
+from src import programs as P
 from src.data import open_image
 from src.labels import AXES
 from src.model import load_predictor
 from src.pipeline import Session
 from src.rules import RULES_SOURCE
+from src.smartcycle import CLASSES as CLIP_CLASSES, SmartSession
+
+# SMARTCYCLE_MODEL=mobilenet runs the original material-only prototype instead.
+USE_CLIP = os.environ.get("SMARTCYCLE_MODEL", "clip") == "clip"
 
 STATIC = Path(__file__).parent / "static"
 SESSION_TTL = 2 * 60 * 60  # forget scan sessions after 2 hours
 PHONE_SEEN_WINDOW = 6  # seconds since the phone's last poll to count it as connected
 
 app = FastAPI(title="SmartCycle")
-predictor = load_predictor()
+if USE_CLIP:
+    from src.clip_model import load_recognizer
+
+    predictor = load_recognizer()
+else:
+    predictor = load_predictor()
 model_lock = threading.Lock()
 
 
 class WebSession:
     def __init__(self):
         self.lock = threading.Lock()
+        self.program = P.URBANA
         self.reset()
         self.phone_seen = 0.0
 
     def reset(self):
-        self.pipeline = Session(predictor)
+        self.pipeline = SmartSession(self.program, predictor) if USE_CLIP else Session(predictor)
         self.steps = []  # finished StepResults as dicts, with photo index
         self.pending = None  # need_input StepResult dict, if waiting on the user
         self.photos = []  # JPEG bytes, one per uploaded photo
@@ -101,10 +112,12 @@ def session_state(sid: str, device: str = "desktop"):
         "phone_connected": time.time() - s.phone_seen < PHONE_SEEN_WINDOW,
         "model": {
             "loaded": predictor is not None,
-            "trained_axes": predictor.trained_axes if predictor else [],
+            "trained_axes": (s.pipeline.trained_axes if USE_CLIP else predictor.trained_axes) if predictor else [],
         },
-        "classes": AXES,
-        "rules_source": RULES_SOURCE,
+        "classes": CLIP_CLASSES if USE_CLIP else AXES,
+        "rules_source": f"{s.program.name} ({s.program.url})" if USE_CLIP else RULES_SOURCE,
+        "programs": {k: v.name for k, v in P.PROGRAMS.items()} if USE_CLIP else {},
+        "program": s.program.key if USE_CLIP else None,
     }
 
 
@@ -160,6 +173,22 @@ def answer(sid: str, body: Answers):
         except ValueError as e:
             raise HTTPException(400, str(e))
         _record(s, result.to_dict())
+    return session_state(sid)
+
+
+class ProgramChoice(BaseModel):
+    program: str
+
+
+@app.post("/api/sessions/{sid}/program")
+def choose_program(sid: str, body: ProgramChoice):
+    """Pick the recycling program (location). Starts a new item."""
+    s = get_session(sid)
+    if body.program not in P.PROGRAMS:
+        raise HTTPException(400, f"Unknown program. Choose one of {list(P.PROGRAMS)}")
+    with s.lock:
+        s.program = P.PROGRAMS[body.program]
+        s.reset()
     return session_state(sid)
 
 
