@@ -28,6 +28,7 @@
   box with grease stains"). It's not trained on our classes.
 - **Linear probe:** logistic regression trained on CLIP image embeddings (PSU train).
 - **Ask when unsure:** if the top probability is < 0.8 and the possible answers
-  lead to different decisions, ask one question.
+  lead to different decisions, ask the user: item first, then condition (at most 2
+  questions; the app never asks about lid/straw).
 - **Re-scan:** after the user prepares the item, a new photo is checked before the
   final bin.

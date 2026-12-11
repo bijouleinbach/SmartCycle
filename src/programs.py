@@ -53,7 +53,9 @@ class Decision:
 
     @property
     def ready(self) -> bool:
-        return not self.steps
+        """True when nothing needs a re-scan. Flattening is an instruction shown with the
+        final bin; it can't be checked in a photo, so it never blocks a box from being final."""
+        return not [s for s in self.steps if s != FLATTEN]
 
     def key(self):
         """What evaluation compares: the outcome and the cleaning steps.
@@ -101,7 +103,7 @@ class Program:
             steps.insert(0, EMPTY)
         elif condition in ("food_residue", "grease"):
             if rule.soiled == "reject":
-                return Decision(TRASH, (), f"{self.name} does not accept food-soiled {item.replace('_', ' ')}s.", source)
+                return Decision(TRASH, (), f"{self.name} does not accept a food-soiled {item.replace('_', ' ')}.", source)
             if rule.soiled == "unknown":
                 return Decision(CHECK, (), f"{self.name}'s guidance doesn't say whether a food-soiled one is accepted.", source)
             steps.insert(0, RINSE)

@@ -17,7 +17,10 @@ prepares it and re-scans.
 - **Rules (no AI):** `src/programs.py`, Urbana U-Cycle curbside and UIUC campus bins,
   each rule quoting its official source.
 - **Ask when unsure:** if top probability < 0.8 *and* the answer would change the
-  decision, ask the user one question. `src/smartcycle.py`.
+  decision, ask the user about the item, then the condition (at most 2 questions;
+  never about lid/straw; at 0.8 the average is 0.19 Urbana / 0.06 UIUC). `src/smartcycle.py`.
+  Note: `src/experiment.py` can also simulate a lid/straw question (never fires on our
+  photos; 7 and 4 of 2,300 PSU photos).
 - **Evaluation:** `python -m src.experiment` → `reports/experiment/results.md` + figures.
 
 ## Read next

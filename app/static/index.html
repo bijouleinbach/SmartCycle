@@ -257,7 +257,8 @@ function stepHtml(r) {
   }).join("");
   const verify = r.verification.length ? `<ul class="verify">${r.verification.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : "";
   const body = r.status === "final"
-    ? `<div class="verdict bin-${d.bin}"><b>${pretty(d.bin)}</b><div>${esc(d.reason)}</div></div>
+    ? `<div class="verdict bin-${d.bin}"><b>${pretty(d.bin)}</b><div>${esc(d.reason)}</div>
+         ${d.steps.length ? `<ul>${d.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}</div>
        ${(d.notes || []).slice(0, 1).map((n) => `<div class="muted" style="margin-top:6px">${esc(n)}</div>`).join("")}`
     : `<div class="prep"><b>Not ready yet.</b> ${esc(d.reason)}
          <ul>${d.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
