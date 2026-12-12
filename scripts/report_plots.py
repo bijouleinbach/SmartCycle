@@ -36,7 +36,7 @@ def train_test():
         ("CLIP zero-shot\n(no training)", [("PSU", r["item_zero_shot"]["psu_test"]),
                                            ("ours", r["item_zero_shot"]["own_photos"])]),
     ]
-    fig, ax = plt.subplots(figsize=(3.3, 1.65))
+    fig, ax = plt.subplots(figsize=(3.3, 1.5))
     x, ticks, labels = 0, [], []
     for g, bars in groups:
         start = x
@@ -78,7 +78,7 @@ def condition_confusion():
 
 def ask_tradeoff():
     curve = RES["ask_tradeoff"]
-    fig, ax = plt.subplots(figsize=(3.2, 1.6))
+    fig, ax = plt.subplots(figsize=(3.2, 1.45))
     for prog, name, col in [("urbana", "Urbana (n=16)", BLUE), ("uiuc", "UIUC (n=18)", ORANGE)]:
         q = [c[prog]["questions_per_photo"] for c in curve]
         a = [c[prog]["decision_accuracy"] * 100 for c in curve]
@@ -92,7 +92,7 @@ def ask_tradeoff():
     ax.text(0.0, 59, "never ask", fontsize=6, ha="left")
     ax.text(1.7, 97, "always ask", fontsize=6, ha="right", va="top")
     ax.set_xlabel("Questions per photo (average; at most 2)")
-    ax.set_ylabel("Correct bin and steps (%)")
+    ax.set_ylabel("Correct (%)")
     ax.set_ylim(55, 104)
     ax.legend(loc="lower right", frameon=False)
     fig.tight_layout(pad=0.3)
