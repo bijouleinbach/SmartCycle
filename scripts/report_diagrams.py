@@ -50,15 +50,16 @@ for i in range(6):
     arrow(ax, (xs[i] + W + 0.01, Y + H / 2), (xs[i + 1] - 0.01, Y + H / 2))
 ax.text(xs[3] + W / 2, Y + H + 0.15, "AI (CLIP)", ha="center", fontsize=11, color=BLUE, weight="bold")
 ax.text((xs[5] + xs[6] + W) / 2, Y + H + 0.15, "Rules (no AI)", ha="center", fontsize=11, color=BRICK, weight="bold")
-fx = xs[6] + W / 2
-arrow(ax, (fx + 0.25, Y - 0.03), (fx + 0.25, 0.6))
-ax.text(fx + 0.33, 0.8, "yes", fontsize=10, color=DARK)
-box(ax, xs[6] - 0.05, 0.02, W + 0.1, 0.55, "Final bin", "", DARK, fill=DARK, tc="white")
-lx = fx - 0.3
+# yes: down to the final answer (right side). no: dashed loop from the left side back to the photo.
+yx = xs[6] + W - 0.32
+arrow(ax, (yx, Y - 0.03), (yx, 0.6))
+ax.text(yx + 0.08, 0.8, "yes", fontsize=10, color=DARK)
+box(ax, xs[6] + 0.42, 0.02, W - 0.37, 0.55, "Final bin", "", DARK, fill=DARK, tc="white", fs=(10, 9))
+lx = xs[6] + 0.22
 ax.plot([lx, lx, xs[1] + W / 2], [Y - 0.03, 0.28, 0.28], color=DARK, lw=1.8, ls="--")
 arrow(ax, (xs[1] + W / 2, 0.28), (xs[1] + W / 2, Y - 0.03), ls="--")
-ax.text(lx - 0.1, 0.8, "no", fontsize=10, color=DARK, ha="right")
-ax.text((xs[1] + W / 2 + lx) / 2, 0.4, "Not ready: the user prepares the item and takes a new photo",
+ax.text(lx - 0.08, 0.8, "no", fontsize=10, color=DARK, ha="right")
+ax.text((xs[1] + W / 2 + lx) / 2, 0.4, "Not ready: prepare the item and take a new photo (trash after 3 scans)",
         ha="center", fontsize=10, color=DARK, style="italic")
 fig.savefig(OUT / "pipeline.png", dpi=250, bbox_inches="tight"); plt.close(fig)
 
@@ -67,10 +68,10 @@ fig, ax = plt.subplots(figsize=(4.8, 3.75))
 ax.set_xlim(0, 4.8); ax.set_ylim(0, 3.75); ax.axis("off")
 w, L, R = 2.15, 0.1, 2.55
 box(ax, L, 2.85, w, 0.85, "Photo", "the cup in\nFigure 1", DARK)
-box(ax, R, 2.85, w, 0.85, "Our sentences", f"{LQ}a photo of a [item]\nwith liquid inside{RQ}", DARK)
+box(ax, R, 2.85, w, 0.85, "Class descriptions", f"e.g. {LQ}a photo of a [item]\nwith liquid inside{RQ}", DARK)
 box(ax, L, 1.95, w, 0.62, "Image encoder", f"photo {ARR} vector", BLUE)
-box(ax, R, 1.95, w, 0.62, "Text encoder", f"sentence {ARR} vector", BLUE)
-box(ax, 0.6, 0.72, 3.6, 0.88, "Compare the vectors", f"closest sentence wins: {LQ}liquid{RQ}\nits score, 92%, is the confidence", BLUE)
+box(ax, R, 1.95, w, 0.62, "Text encoder", "one vector per class", BLUE)
+box(ax, 0.6, 0.72, 3.6, 0.88, "Score each class", f"highest-scoring class: {LQ}liquid{RQ}\nits score, 92%, is the confidence", BLUE)
 for x in (L + w / 2, R + w / 2):
     arrow(ax, (x, 2.83), (x, 2.59))
 arrow(ax, (L + w / 2, 1.93), (1.75, 1.62)); arrow(ax, (R + w / 2, 1.93), (3.05, 1.62))
