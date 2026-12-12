@@ -43,7 +43,7 @@ Other results:
   - MobileNet material baseline: 95% on TrashNet test, but only 62% on PSU and 41% on our photos (it doesn't transfer).
 - **Programs disagree** on 44% of our photos with a known answer under both, and on 5 of 11 item types.
 - **Questions asked:** 0.19 per photo (Urbana), 0.06 per photo (UIUC). The threshold sweep is in `ask_tradeoff.png`.
-- **Speed:** about 0.055 s per photo (load + CLIP + rules, mean on Apple MPS; varies a little between runs).
+- **Speed:** about 0.055 s per photo (CLIP pre-processing, encoding and classification + rules, after the image is loaded; mean on Apple MPS; varies a little between runs).
 
 ## Known weaknesses (say these honestly in the report)
 - **Condition recognition is weak: 46% (n=13).** CLIP often sees clear plastic as

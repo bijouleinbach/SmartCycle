@@ -39,7 +39,8 @@ Project context for teammates: [`CLAUDE.md`](CLAUDE.md) and [`docs/context/`](do
 
 Results (`python -m src.experiment` → `reports/experiment/results.md`): on our
 phone photos (16 eligible for Urbana, 18 for UIUC), and assuming the user
-answers the app's questions correctly, SmartCycle gives the right bin and steps
+answers the app's questions correctly, SmartCycle gives the right outcome (recycle /
+trash / check with provider) and steps
 75% (Urbana) / 94% (UIUC campus) of the time vs. 25% / 6% for material-only
 guidance. The smaller
 ViT-B/32 model is kept as a comparison in `reports/experiment_ViT-B-32/`.

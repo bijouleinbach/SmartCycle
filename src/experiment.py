@@ -443,7 +443,8 @@ def main():
     res["by_phone"] = by_phone
     fig_by_phone(by_phone, OUT / "accuracy_by_phone.png")
 
-    # ---- E6: response time (one photo end to end: load image -> CLIP -> rules)
+    # ---- E6: response time per photo: CLIP pre-processing + encoding + 3 classifications + rules
+    # (the image is loaded before the timer starts; upload and model loading are not included)
     times = []
     for p in list(own.path)[:20]:
         img = open_image(p)
