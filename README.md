@@ -131,6 +131,18 @@ python -m src.eval                          # TrashNet test split (n=358)
 
 This writes `reports/metrics.json` and `reports/confusion_<axis>.png`. Its decision metrics show `n/a` because TrashNet has no condition labels.
 
+## Final report
+
+`report/` holds the final paper: `SmartCycle_Final_Report.pdf`, its LaTeX source (`main.tex`, `references.bib`, ACM `acmart` template) and every figure. To rebuild it from scratch:
+
+```bash
+python -m src.experiment              # all numbers in the paper -> reports/experiment/results.md
+python -m scripts.assignment3_plots   # training, condition-confusion and question-trade-off plots -> reports/assignment3/
+python -m scripts.report_diagrams     # pipeline and CLIP diagrams -> report/figures/
+```
+
+The trained MobileNet baseline used in the paper is included as `checkpoints/smartcycle.pt`, so `python -m src.eval` and the experiment give the reported numbers without retraining (retraining with `python -m src.model` gives very close but not bit-identical results). Figure 1 is a screenshot of the web app (`python -m app.server`). Compile the paper on Overleaf or with any LaTeX install (`pdflatex`/`tectonic` + `bibtex`).
+
 ## Other ways to run it
 
 ```bash

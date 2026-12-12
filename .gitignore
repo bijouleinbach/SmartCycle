@@ -219,10 +219,17 @@ __marimo__/
 
 # SmartCycle
 data/trashnet/
-checkpoints/
+checkpoints/*
+!checkpoints/smartcycle.pt
 reports/*
 !reports/experiment/
 !reports/experiment_ViT-B-32/
+!reports/assignment3/
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
 .DS_Store
 data/*/raw/
 
