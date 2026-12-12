@@ -42,7 +42,7 @@ steps = [("1. Pick", "Urbana or\nUIUC rules", OCHRE),
          ("4. Identify", "item type,\ncondition,\nlid or straw", BLUE),
          ("5. Ask?", "user confirms\nif AI is unsure", OCHRE),
          ("6. Rules", "bin, steps,\nofficial quote", BRICK),
-         ("7. Ready?", "any steps\nleft to do?", BRICK)]
+         ("7. Ready?", "all preparation\ncomplete?", BRICK)]
 xs = [0.05 + i * GAP for i in range(7)]
 for x, (t, s, c) in zip(xs, steps):
     box(ax, x, Y, W, H, t, s, c, fs=(10.5, 9))
