@@ -290,7 +290,7 @@ def tradeoff():
                 lab = "never ask" if c["threshold"] == 0 else ("always ask" if c["threshold"] > 1 else "threshold 0.8 (ours)")
                 off = (4, 6) if prog == "uiuc" else (4, -11)
                 ax.annotate(lab, (xx, yy), textcoords="offset points", xytext=off, fontsize=7)
-    ax.set_xlabel("Questions asked per photo (average; up to 3 per photo)")
+    ax.set_xlabel("Questions asked per photo (average; at most 2 per photo)")
     ax.set_ylabel("Correct recommendation (%)")
     ax.set_ylim(55, 105)
     ax.legend(fontsize=8, loc="lower right")

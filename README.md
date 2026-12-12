@@ -137,8 +137,9 @@ The paper itself is not in this repo yet. `report/figures/` holds every figure i
 
 ```bash
 python -m src.experiment              # all numbers in the paper -> reports/experiment/results.md
-python -m scripts.assignment3_plots   # training, condition-confusion and question-trade-off plots -> reports/assignment3/
-python -m scripts.report_diagrams     # pipeline and CLIP diagrams -> report/figures/
+python -m scripts.report_plots        # Figures 4-5 of the paper (accuracy bars, question trade-off) -> report/figures/
+python -m scripts.report_diagrams     # Figures 2-3 (pipeline and CLIP diagrams) -> report/figures/
+python -m scripts.assignment3_plots   # larger versions of these plots (and more) for Assignment 3 -> reports/assignment3/
 ```
 
 The trained MobileNet baseline used in the paper is included as `checkpoints/smartcycle.pt`, so `python -m src.eval` and the experiment give the reported numbers without retraining (retraining with `python -m src.model` gives very close but not bit-identical results). Figure 1 is a screenshot of the web app (`python -m app.server`).
