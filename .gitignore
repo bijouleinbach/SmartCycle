@@ -225,6 +225,9 @@ reports/*
 !reports/experiment/
 !reports/experiment_ViT-B-32/
 !reports/assignment3/
+report/*.tex
+report/*.bib
+report/*.pdf
 report/*.aux
 report/*.log
 report/*.bbl
