@@ -5,8 +5,9 @@ linear heads predict material, condition and removable component. Images
 missing a label on some axis (e.g. TrashNet has no condition labels) simply
 don't contribute to that head's loss.
 
-Train:    python -m src.model --epochs 8
-Options:  --holdout-source bijou   test on one person's photos only
+Train:    python -m src.model            (TrashNet only, 5 epochs: the baseline in the report)
+Options:  --sources all             train on every data/<source> folder instead
+          --holdout-source bijou   test on one person's photos only
 """
 
 import argparse
@@ -19,7 +20,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import models
 
-from src.data import SmartCycleDataset, eval_transform, load_index, split, train_transform
+from src.data import BASELINE_SOURCES, SmartCycleDataset, eval_transform, load_index, split, train_transform
 from src.labels import AXES
 
 CHECKPOINT = Path(__file__).resolve().parent.parent / "checkpoints" / "smartcycle.pt"
@@ -78,10 +79,12 @@ def accuracy(model, loader, device):
     return {a: (correct[a] / count[a] if count[a] else None) for a in AXES}
 
 
-def train(epochs=8, batch_size=32, lr=1e-3, holdout_source=None, seed=0, num_workers=2):
+def train(epochs=5, batch_size=32, lr=1e-3, holdout_source=None, seed=0, num_workers=2, sources=BASELINE_SOURCES):
     torch.manual_seed(seed)
     device = pick_device()
-    parts = split(load_index(), seed=seed, holdout_source=holdout_source)
+    if sources is not None and holdout_source:
+        sources = tuple(sources) + (holdout_source,)
+    parts = split(load_index(sources=sources), seed=seed, holdout_source=holdout_source)
     train_df = parts["train"]
     trained_axes = [
         a for a in AXES
@@ -194,11 +197,14 @@ def _fmt(acc):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Train the SmartCycle classifier.")
-    p.add_argument("--epochs", type=int, default=8)
+    p.add_argument("--epochs", type=int, default=5)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--holdout-source", help="use this data/<source> folder as the test set")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--sources", nargs="+", default=list(BASELINE_SOURCES),
+                   help="data/<source> folders to use (default: trashnet; 'all' for every folder)")
     args = p.parse_args()
-    test_acc = train(args.epochs, args.batch_size, args.lr, args.holdout_source, args.seed)
+    sources = None if args.sources == ["all"] else args.sources
+    test_acc = train(args.epochs, args.batch_size, args.lr, args.holdout_source, args.seed, sources=sources)
     print(json.dumps(test_acc))

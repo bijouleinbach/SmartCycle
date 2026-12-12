@@ -131,8 +131,8 @@ def run_systems(rec: ClipRecognizer, vecs, df, program: P.Program, mobilenet_mat
         item_conf = max(pred["item_probs"].values())
         cond_conf = pred["condition_probs"][pred["condition"]]
 
-        # smartcycle_ask: ask about the item if unsure; then ask about the condition
-        # if unsure AND the condition changes the decision for that item.
+        # smartcycle_ask (same logic as src/smartcycle.py): ask about the item if unsure; then ask
+        # about the condition if unsure AND the condition changes the decision for that item.
         questions = 0
         item = pred["item_type"]
         if item_conf < threshold:
@@ -147,12 +147,7 @@ def run_systems(rec: ClipRecognizer, vecs, df, program: P.Program, mobilenet_mat
             cond = cond_label or "clean"
             if cond not in conditions_for(item):
                 cond = "clean"
-        if item in HAS_COMPONENTS and comp != (comp_label or "none"):
-            # a wrong lid/straw guess only matters if it changes the decision
-            if program.decide(item, cond, comp).key() != program.decide(item, cond, comp_label or "none").key() \
-                    and p2["component_probs"][comp] < threshold:
-                questions += 1
-                comp = comp_label or "none"
+        # Like the app, never ask about the lid/straw: the predicted component is used as is.
 
         true_material = ITEM_MATERIAL[r.item_type]
         decisions = {

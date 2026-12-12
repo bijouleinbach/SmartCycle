@@ -3,16 +3,17 @@ AI-powered recycling contamination detection and disposal guidance system.
 
 Pick where you are, take a photo of an item, and SmartCycle tells you which bin
 it goes in **under that location's official rules**, or what to do first (empty
-it, rinse it, pull out the plastic film). After you prepare the item,
-re-scan it and SmartCycle checks that it's actually ready before giving the
-final bin:
+it, rinse it, pull out the plastic film). After you prepare the item, you
+re-scan it and SmartCycle reassesses the new photo before giving the final bin
+(it does not compare the two photos directly, and its condition check is the
+weakest part of the system):
 
 ```
 Capture image ──▶ AI model + rules ──▶ Ready? ──yes──▶ Final bin
    ▲                                     │
    │                                     no
    │                                     ▼
-   └────── re-scan to verify ◀── Prep instruction
+   └────── re-scan (new photo) ◀── Prep instruction
 ```
 
 Project context for teammates: [`CLAUDE.md`](CLAUDE.md) and [`docs/context/`](docs/context/). The older Sep 29 plan is in [`docs/ITERATION_PLAN.md`](docs/ITERATION_PLAN.md).
@@ -24,18 +25,23 @@ Project context for teammates: [`CLAUDE.md`](CLAUDE.md) and [`docs/context/`](do
    the **item type** (11 types, e.g. plastic bottle, plastic tub, pizza box,
    paper cup), its **visible condition** (clean, liquid, food residue, grease,
    plastic inside a box) and **removable parts** (lid, straw). It's zero-shot:
-   no training on our own photos, so all of them are used for testing.
+   CLIP is never trained on our photos, so all of them are used for evaluation.
 2. **Rules (no AI):** `src/programs.py` holds two real programs, **Urbana
    U-Cycle curbside** and **UIUC campus bins**. Each rule quotes the program's
    own page. Adding a city means adding a profile, not retraining.
-3. **Ask, don't guess:** if CLIP is unsure (< 80%) about something that would
-   change the answer, the app asks one tap question instead.
-4. **Re-scan:** after the user prepares the item, a new photo is checked
-   before the final bin.
+3. **Ask, don't guess:** if CLIP's item confidence is below 0.8, the app asks
+   what the item is. It asks about the condition only if that confidence is
+   below 0.8 *and* the condition changes the answer. It never asks about the
+   lid or straw (at most two questions per scan).
+4. **Re-scan:** after the user prepares the item, the new photo goes through
+   the whole pipeline again. If it's still not ready on the third scan, the app
+   says trash (a design choice to avoid contamination, not a program rule).
 
 Results (`python -m src.experiment` → `reports/experiment/results.md`): on our
-phone photos, SmartCycle gives the right recommendation 75% (Urbana) / 94%
-(UIUC campus) of the time vs. 25% / 6% for material-only guidance. The smaller
+phone photos (16 eligible for Urbana, 18 for UIUC), and assuming the user
+answers the app's questions correctly, SmartCycle gives the right bin and steps
+75% (Urbana) / 94% (UIUC campus) of the time vs. 25% / 6% for material-only
+guidance. The smaller
 ViT-B/32 model is kept as a comparison in `reports/experiment_ViT-B-32/`.
 
 ## Quick start
@@ -49,7 +55,8 @@ pip install -r requirements.txt
 
 python -m scripts.download_trashnet   # 2,390 public photos (~43 MB) -> data/trashnet/
 python -m scripts.download_psu        # 11,500 public photos (~174 MB) -> data/psu/
-python -m src.model                   # train the MobileNet baseline (~5 min on an M-series Mac)
+python -m src.model                   # train the MobileNet baseline: TrashNet only, 5 epochs (~5 min on an M-series Mac)
+python -m src.eval                    # its TrashNet test accuracy -> reports/metrics.json (95%, n=358)
 python -m src.experiment              # all results + figures -> reports/experiment/ (~2 min first run)
 python -m app.server                  # start the web app (downloads CLIP, ~1.7 GB, on first run)
 ```
@@ -110,19 +117,19 @@ not the main system.
 
 Leave a cell blank if you're unsure; that photo is just skipped for that column.
 
-4. Retrain with `python -m src.model`. Condition/component heads switch on automatically once there are at least 30 labeled examples (`MIN_LABELED`), and the app stops asking for them.
+4. That's it for the main system: CLIP is zero-shot, so new labeled photos are only used for evaluation (`python -m src.experiment` reads every `data/iphone*` folder). The MobileNet baseline trains on TrashNet only; `python -m src.model --sources all` trains it on every labeled folder instead, but then those photos are no longer unseen test data.
 
 Before/after pairs are what let us evaluate the re-scan step, which is the part that distinguishes SmartCycle from the baselines. Shoot both whenever you can.
 
 ## Evaluation
 
+The numbers in the final report come from `python -m src.experiment` (`reports/experiment/results.md`); the ViT-B/32 comparison is in `reports/experiment_ViT-B-32/`. The MobileNet baseline's own test accuracy comes from:
+
 ```bash
-python -m src.eval                          # test split shared with training
-python -m src.eval --holdout-source bijou   # test on one person's photos only
-python -m src.model --holdout-source bijou  # ...after training without them
+python -m src.eval                          # TrashNet test split (n=358)
 ```
 
-Writes `reports/metrics.json`, `reports/confusion_<axis>.png` and `reports/accuracy_by_source.png`. Decision metrics (missed contamination, unnecessary rejection, Baseline 1/2 vs SmartCycle) need photos labeled on all three axes, and the re-scan comparison needs before/after pairs, so those show `n/a` until our own data is in.
+This writes `reports/metrics.json` and `reports/confusion_<axis>.png`. Its decision metrics show `n/a` because TrashNet has no condition labels.
 
 ## Other ways to run it
 
@@ -136,7 +143,7 @@ PUBLIC_URL=https://your-host python -m app.server   # when deployed online, so t
 ## Our photos
 
 `data/iphone13`, `data/iphone15pro`, `data/iphone16promax`, `data/iphone18promax`:
-27 photos of 17 items, grouped by phone. Used only for testing. Labels
+27 photos of 17 items, grouped by phone. Used only for evaluation, never for training. Labels
 (item type, condition, lid/straw) are in each folder's `labels.csv`.
 
 ## Data credits

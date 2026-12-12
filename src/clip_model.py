@@ -95,13 +95,13 @@ class ClipRecognizer:
 
     @torch.no_grad()
     def embed(self, images, batch_size=64):
-        """PIL images -> L2-normalized CLIP image vectors (N x 512)."""
+        """PIL images -> L2-normalized CLIP image vectors (N x 768 for ViT-L/14)."""
         out = []
         for i in range(0, len(images), batch_size):
             batch = torch.stack([self.preprocess(im) for im in images[i:i + batch_size]]).to(self.device)
             v = self.model.encode_image(batch).float()
             out.append(torch.nn.functional.normalize(v, dim=-1).cpu().numpy())
-        return np.concatenate(out) if out else np.zeros((0, 512), np.float32)
+        return np.concatenate(out) if out else np.zeros((0, self.model.visual.output_dim), np.float32)
 
     def embed_paths(self, paths, batch_size=64):
         """Like embed(), with an on-disk cache so experiments re-run in seconds."""

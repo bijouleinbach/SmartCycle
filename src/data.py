@@ -26,10 +26,20 @@ IMAGE_SIZE = 224
 _MEAN, _STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]  # ImageNet stats
 
 
-def load_index(data_dir: Path = DATA_DIR) -> pd.DataFrame:
-    """Read every labels.csv into one table with absolute paths and a `source` column."""
+# The MobileNet baseline in the report is trained and tested on TrashNet only, so our
+# phone photos (and PSU) stay unseen test data for every model.
+BASELINE_SOURCES = ("trashnet",)
+
+
+def load_index(data_dir: Path = DATA_DIR, sources=None) -> pd.DataFrame:
+    """Read labels.csv files into one table with absolute paths and a `source` column.
+
+    sources: only read these data/<source> folders (None = all of them).
+    """
     frames = []
     for csv_path in sorted(data_dir.glob("*/labeled/labels.csv")):
+        if sources is not None and csv_path.parent.parent.name not in sources:
+            continue
         df = pd.read_csv(csv_path, dtype=str).fillna("")
         for col in OPTIONAL_COLUMNS:
             if col not in df.columns:

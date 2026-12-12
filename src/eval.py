@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix  # noqa: E402
 
 from src import rules  # noqa: E402
-from src.data import load_index, open_image, split  # noqa: E402
+from src.data import BASELINE_SOURCES, load_index, open_image, split  # noqa: E402
 from src.labels import AXES  # noqa: E402
 from src.model import Predictor  # noqa: E402
 
@@ -79,10 +79,12 @@ def full(labels):
     return rules.decide(labels["material"], labels["condition"], labels["component"])
 
 
-def evaluate(holdout_source=None, seed=0):
+def evaluate(holdout_source=None, seed=0, sources=BASELINE_SOURCES):
     REPORTS.mkdir(exist_ok=True)
     predictor = Predictor()
-    test = split(load_index(), seed=seed, holdout_source=holdout_source)["test"]
+    if sources is not None and holdout_source:
+        sources = tuple(sources) + (holdout_source,)
+    test = split(load_index(sources=sources), seed=seed, holdout_source=holdout_source)["test"]
     preds, seconds = predict_all(predictor, test)
     out = {"n_test": len(test), "trained_axes": predictor.trained_axes,
            "mean_inference_seconds": sum(seconds) / len(seconds), "axes": {}, "by_source": {}}

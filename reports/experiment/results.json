@@ -209,12 +209,12 @@
         },
         "smartcycle_ask": {
           "n": 2300,
-          "decision_accuracy": 0.8278260869565217,
+          "decision_accuracy": 0.8247826086956521,
           "outcome_accuracy": 0.9382608695652174,
           "contamination_rate": 0.0,
           "lost_recyclable_rate": 0.06173913043478261,
-          "unnecessary_prep_rate": 0.11043478260869566,
-          "questions_per_photo": 1.0643478260869565
+          "unnecessary_prep_rate": 0.11347826086956522,
+          "questions_per_photo": 1.0613043478260868
         },
         "wrong_program": {
           "n": 2300,
@@ -260,12 +260,12 @@
         },
         "smartcycle_ask": {
           "n": 2300,
-          "decision_accuracy": 0.8847826086956522,
+          "decision_accuracy": 0.8830434782608696,
           "outcome_accuracy": 0.9708695652173913,
           "contamination_rate": 0.007391304347826087,
           "lost_recyclable_rate": 0.016956521739130436,
-          "unnecessary_prep_rate": 0.08608695652173913,
-          "questions_per_photo": 0.7395652173913043
+          "unnecessary_prep_rate": 0.08782608695652173,
+          "questions_per_photo": 0.7378260869565217
         },
         "wrong_program": {
           "n": 2300,
@@ -415,9 +415,9 @@
     }
   },
   "latency_seconds": {
-    "smartcycle_mean": 0.04416732005407348,
-    "smartcycle_max": 0.04612108299625106,
-    "mobilenet_mean": 0.0078007053047464145,
+    "smartcycle_mean": 0.055372045945229105,
+    "smartcycle_max": 0.06159254093654454,
+    "mobilenet_mean": 0.009456921327079686,
     "device": "mps"
   },
   "rescan_case_study": [
